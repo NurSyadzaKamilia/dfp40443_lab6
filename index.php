@@ -31,3 +31,28 @@ require __DIR__ . '/header.php';
   <button class="btn btn-secondary">Cari</button>
   <a href="form.php" class="btn btn-primary">Tambah</a>
 </form>
+
+<table class="table">
+ <tr>
+    <th>Kod</th>
+    <th>Nama</th>
+    <th>Kategori</th>
+    <th>Baki</th>
+    <th></th>
+ </tr>
+ <?php foreach ($query as $item): ?>
+ <tr>
+  <td><?= escape($item['code']) ?></td>
+  <td><?= escape($item['name']) ?></td>
+  <td><?= escape($item['category']) ?></td>
+  <td><?= $item['quantity'] ?></td>
+  <td>
+       <form method="post" action="delete.php" onsubmit="return confirm('Padam?')">
+          <a href="form.php?id=<?= $item['id'] ?>">Edit</a>
+          <button name="id" value="<?= $item['id'] ?>" class="btn btn-link">Padam</button>
+       </form>
+ </td>
+ </tr>
+ <?php endforeach; ?>
+</table>
+<?php require __DIR__ . '/footer.php'; ?>
