@@ -10,3 +10,22 @@ $rows = $pdo->query(
   GROUP BY c.id, c.name
   ORDER BY units DESC'
 )->fetchAll();
+
+$title = 'Laporan Mengikut Kategori';
+require __DIR__ . '/header.php';
+?>
+<table class="table">
+  <tr>
+    <th>Kategori</th>
+    <th>Jenis peralatan</th>
+    <th>Jumlah unit</th>
+  </tr>
+ <?php foreach ($rows as $row): ?>
+ <tr>
+   <td><?= escape($row['name']) ?></td>
+   <td><?= $row['types'] ?></td>
+   <td><?= $row['units'] ?></td>
+ </tr>
+ <?php endforeach; ?>
+</table>
+<?php require __DIR__ . '/footer.php'; ?>
