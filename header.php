@@ -1,5 +1,6 @@
 <?php
-$menu = ['index.php' => 'Peralatan', 'report.php' => 'Laporan'];
+$menu = ['index.php' => 'Peralatan','categories/index.php' => 'Kategori', 'report.php' => 'Laporan'];
+$base = $base ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +16,7 @@ $menu = ['index.php' => 'Peralatan', 'report.php' => 'Laporan'];
        <nav class="navbar navbar-expand navbar-dark bg-dark">
        <div class="container navbar-nav justify-content-start flex-wrap">
         <?php foreach ($menu as $page => $label): ?>
-        <a class="nav-link" href="<?= $page ?>"><?= $label ?></a>
+        <a class="nav-link" href="<?=$base.$page ?>"><?= $label ?></a>
        <?php endforeach; ?>
       </div>
       </nav>

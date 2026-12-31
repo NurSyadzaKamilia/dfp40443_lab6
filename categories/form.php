@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $title = $id > 0 ? 'Update Category' : 'Add Category';
 
+$base = '../';
 require '../header.php';
 ?>
 

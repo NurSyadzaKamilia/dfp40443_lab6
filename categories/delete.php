@@ -15,9 +15,9 @@ try {
         (int) filter_input(INPUT_POST, 'id')
     ]);
 
-    redirectTo('index.php');
+    redirectTo('index.php?status=deleted');
 
 } catch (PDOException $error) {
     error_log($error->getMessage());
-    redirectTo('index.php');
+    redirectTo('index.php?status=in_use');
 }
