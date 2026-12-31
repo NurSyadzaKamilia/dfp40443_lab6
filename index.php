@@ -19,3 +19,15 @@ $messages = [
 ];
 
 $status = (string) filter_input(INPUT_GET, 'status');
+
+$title = 'Senarai Peralatan';
+require __DIR__ . '/header.php';
+?>
+<?php if (isset($messages[$status])): ?>
+<p class="alert alert-info"><?= $messages[$status] ?></p>
+<?php endif; ?>
+<form class="d-flex gap-2 mb-3">
+  <input name="q" class="form-control" placeholder="Cari" value="<?= escape($keyword) ?>">
+  <button class="btn btn-secondary">Cari</button>
+  <a href="form.php" class="btn btn-primary">Tambah</a>
+</form>
