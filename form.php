@@ -40,3 +40,28 @@ $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')
       }
    }
 }
+
+$title = $id > 0 ? 'Kemas Kini Peralatan' : 'Tambah Peralatan';
+require __DIR__ . '/header.php';
+?>
+<?= $error !== '' ? '<p class="alert alert-danger">' . escape($error) . '</p>' : '' ?>
+<form method="post" class="col-md-6">
+  <label class="form-label" for="code">Kod</label>
+  <input class="form-control mb-2" id="code" name="code" maxlength="20"
+          value="<?= escape($item['code']) ?>">
+  <label class="form-label" for="name">Nama</label>
+  <input class="form-control mb-2" id="name" name="name" maxlength="100"
+          value="<?= escape($item['name']) ?>">
+  <label class="form-label" for="category_id">Kategori</label>
+  <select class="form-select mb-2" id="category_id" name="category_id">
+          <?php foreach ($categories as $key => $label): ?>
+          <option value="<?= $key ?>" <?= $key == $item['category_id'] ? 'selected' : '' ?>>
+          <?= escape($label) ?></option>
+      <?php endforeach; ?>
+  </select>
+  <label class="form-label" for="quantity">Kuantiti</label>
+  <input class="form-control mb-3" id="quantity" name="quantity" type="number" min="0"
+      value="<?= escape($item['quantity']) ?>">
+  <button class="btn btn-primary">Simpan</button>
+</form>
+<?php require __DIR__ . '/footer.php'; ?>
